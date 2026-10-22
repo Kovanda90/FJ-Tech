@@ -132,11 +132,11 @@ document.addEventListener('DOMContentLoaded', function() {
       
       if (subCategories.style.display === 'none' || subCategories.style.display === '') {
         subCategories.style.display = 'grid';
-        mainCategory.style.background = '#e3eafc';
+        mainCategory.classList.add('is-open');
         mainCategory.querySelector('h3').textContent = 'Fotogalerie (rozbaleno)';
       } else {
         subCategories.style.display = 'none';
-        mainCategory.style.background = '#f8f9fa';
+        mainCategory.classList.remove('is-open');
         mainCategory.querySelector('h3').textContent = 'Fotogalerie';
       }
     });
@@ -357,28 +357,51 @@ document.addEventListener('DOMContentLoaded', function() {
       `;
       
       document.body.appendChild(profileLightbox);
-      
-      // Zavření lightboxu
+
+      let handleEscape;
+      const closeProfile = function() {
+        document.removeEventListener('keydown', handleEscape);
+        if (profileLightbox.parentNode) {
+          profileLightbox.parentNode.removeChild(profileLightbox);
+        }
+      };
+
       const closeBtn = profileLightbox.querySelector('.close-profile-lightbox');
-      closeBtn.addEventListener('click', function() {
-        document.body.removeChild(profileLightbox);
-      });
-      
-      // Zavření kliknutím mimo obrázek
+      closeBtn.addEventListener('click', closeProfile);
+
       profileLightbox.addEventListener('click', function(e) {
         if (e.target === profileLightbox) {
-          document.body.removeChild(profileLightbox);
+          closeProfile();
         }
       });
-      
-      // Zavření klávesou ESC
-      const handleEscape = function(e) {
+
+      handleEscape = function(e) {
         if (e.key === 'Escape') {
-          document.body.removeChild(profileLightbox);
-          document.removeEventListener('keydown', handleEscape);
+          closeProfile();
         }
       };
       document.addEventListener('keydown', handleEscape);
+    });
+  }
+
+  // Jemné zobrazení sekcí při scrollu
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function(el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealEls.forEach(function(el) {
+      el.classList.add('is-visible');
     });
   }
 }); 
