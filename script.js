@@ -45,6 +45,9 @@ document.addEventListener('DOMContentLoaded', function() {
     lightboxImageContainer: !!lightboxImageContainer
   });
 
+  // Podstránky (např. Ochrana osobních údajů) galerii nemají
+  if (!lightbox) return;
+
   let currentCategory = '';
   let currentPhotos = [];
   let currentPhotoIndex = 0;
@@ -269,6 +272,8 @@ document.addEventListener('DOMContentLoaded', function() {
       } else {
         // Náhled pro fotku
         const imgThumb = document.createElement('img');
+        imgThumb.loading = 'lazy';
+        imgThumb.decoding = 'async';
         imgThumb.src = media;
         imgThumb.alt = `Náhled ${index + 1}`;
         imgThumb.className = 'image-thumbnail';
@@ -404,4 +409,44 @@ document.addEventListener('DOMContentLoaded', function() {
       el.classList.add('is-visible');
     });
   }
-}); 
+});
+
+// Cookie lišta (Google Consent Mode v2)
+(function () {
+  var KEY = 'fj-cookie-consent';
+  var banner = document.getElementById('cookie-banner');
+  if (!banner) return;
+
+  function getChoice() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+
+  function save(choice) {
+    try { localStorage.setItem(KEY, choice); } catch (e) {}
+    var value = choice === 'granted' ? 'granted' : 'denied';
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', {
+        ad_storage: value,
+        ad_user_data: value,
+        ad_personalization: value,
+        analytics_storage: value
+      });
+    }
+    banner.hidden = true;
+    document.body.classList.remove('has-cookie-banner');
+  }
+
+  function show() {
+    banner.hidden = false;
+    document.body.classList.add('has-cookie-banner');
+  }
+
+  document.getElementById('cookie-accept').addEventListener('click', function () { save('granted'); });
+  document.getElementById('cookie-reject').addEventListener('click', function () { save('denied'); });
+  var settings = document.getElementById('cookie-settings');
+  if (settings) settings.addEventListener('click', show);
+  var inlineSettings = document.getElementById('cookie-settings-inline');
+  if (inlineSettings) inlineSettings.addEventListener('click', show);
+
+  if (!getChoice()) show();
+})();
