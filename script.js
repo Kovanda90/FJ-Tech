@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
-  console.log('DOM načten, inicializuji galerie...');
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
   
   // Kontaktní formulář
   const form = document.getElementById('contact-form');
@@ -14,13 +15,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Hlavní kategorie galerie
-  const mainCategory = document.querySelector('.main-category');
-  const subCategories = document.getElementById('sub-categories');
+  // Galerie – dlaždice zakázek
   const categories = document.querySelectorAll('.category');
-  console.log('Nalezeno hlavních kategorií:', mainCategory ? 1 : 0);
-  console.log('Nalezeno podkategorií:', categories.length);
-  
+
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightbox-image');
   const lightboxTitle = document.getElementById('lightbox-title');
@@ -31,19 +28,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const prevBtn = document.querySelector('.prev-btn');
   const nextBtn = document.querySelector('.next-btn');
   const lightboxImageContainer = document.getElementById('lightbox-image-container');
-
-  console.log('Lightbox elementy:', {
-    lightbox: !!lightbox,
-    lightboxImage: !!lightboxImage,
-    lightboxTitle: !!lightboxTitle,
-    currentPhoto: !!currentPhoto,
-    totalPhotos: !!totalPhotos,
-    lightboxThumbnails: !!lightboxThumbnails,
-    closeBtn: !!closeBtn,
-    prevBtn: !!prevBtn,
-    nextBtn: !!nextBtn,
-    lightboxImageContainer: !!lightboxImageContainer
-  });
 
   // Podstránky (např. Ochrana osobních údajů) galerii nemají
   if (!lightbox) return;
@@ -115,7 +99,6 @@ document.addEventListener('DOMContentLoaded', function() {
     ]
   };
 
-  console.log('Kategorie s fotkami:', Object.keys(categoryPhotos));
 
   // Funkce pro zjištění typu média
   function getMediaType(filePath) {
@@ -126,52 +109,31 @@ document.addEventListener('DOMContentLoaded', function() {
     return 'image';
   }
 
-  // Event listener pro hlavní kategorii
-  if (mainCategory) {
-    mainCategory.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      console.log('Klik na hlavní kategorii');
-      
-      if (subCategories.style.display === 'none' || subCategories.style.display === '') {
-        subCategories.style.display = 'grid';
-        mainCategory.classList.add('is-open');
-        mainCategory.querySelector('h3').textContent = 'Fotogalerie (rozbaleno)';
-      } else {
-        subCategories.style.display = 'none';
-        mainCategory.classList.remove('is-open');
-        mainCategory.querySelector('h3').textContent = 'Fotogalerie';
-      }
-    });
-  }
-
-  // Otevření galerie kategorie
-  categories.forEach((category, index) => {
-    const categoryName = category.getAttribute('data-category');
-    console.log(`Kategorie ${index}:`, categoryName, category);
-    
-    category.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      console.log('KLIKNUTO na kategorii:', this.getAttribute('data-category'));
-      console.log('Element:', this);
-      
-      const categoryName = this.getAttribute('data-category');
-      const categoryTitle = this.querySelector('h3').textContent;
-      
-      console.log('Název kategorie:', categoryTitle);
-      console.log('Fotky v kategorii:', categoryPhotos[categoryName]);
-      
+  // Otevření galerie kategorie (klik i klávesnice)
+  categories.forEach(function(category) {
+    function open() {
+      const categoryName = category.getAttribute('data-category');
+      const categoryTitle = category.getAttribute('data-title') || category.querySelector('h3').textContent;
       if (categoryPhotos[categoryName] && categoryPhotos[categoryName].length > 0) {
-        console.log('Otevírám lightbox pro:', categoryName, 's', categoryPhotos[categoryName].length, 'fotkami');
         openLightbox(categoryName, categoryTitle);
-      } else {
-        console.error('Kategorie nenalezena nebo nemá fotky:', categoryName);
       }
+    }
+    category.addEventListener('click', open);
+    category.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
     });
-    
-    // Přidám také pointer cursor pro lepší UX
-    category.style.cursor = 'pointer';
+  });
+
+  // Swipe v lightboxu na mobilu
+  let touchStartX = null;
+  lightboxImageContainer.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  lightboxImageContainer.addEventListener('touchend', function(e) {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 45) { dx < 0 ? nextPhoto() : prevPhoto(); }
   });
 
   // Otevření lightboxu
@@ -349,7 +311,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const profilePhoto = document.querySelector('.profile-photo');
   if (profilePhoto) {
     profilePhoto.addEventListener('click', function() {
-      console.log('Klik na profilovou fotku');
       
       // Vytvoříme dočasný lightbox pro profilovou fotku
       const profileLightbox = document.createElement('div');
