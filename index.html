@@ -62,20 +62,10 @@
   </script>
 </head>
 <body>
-<header>
+<header class="site-header">
 <div class="header-content">
-<img alt="FJ-TECH logo" class="header-logo" height="88" src="assets/logo-bez-okraje.png" width="190"/>
-
-<div class="header-phone">
-<a class="phone-link" href="tel:+420728426819">
-<span class="phone-cta">Konzultace zdarma</span>
-<span class="phone-icon">📞</span>
-<span class="phone-number">+420 728 426 819</span>
-</a>
-</div>
-</div>
-</header>
-<nav>
+<a class="logo-link" href="#o-mne"><img alt="FJ-TECH logo" class="header-logo" height="88" src="assets/logo.png" width="190"/></a>
+<nav aria-label="Hlavní menu">
 <ul>
 <li><a href="#o-mne">O mně</a></li>
 <li><a href="#sluzby">Služby</a></li>
@@ -84,12 +74,20 @@
 <li><a href="#kontakt">Kontakt</a></li>
 </ul>
 </nav>
+<a class="phone-link" href="tel:+420728426819"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="phone-number">728 426 819</span></a>
+</div>
+</header>
 <main>
 <section id="o-mne"><div class="header-text">
 <h1>FJ-TECH – Instalatérské a topenářské práce</h1>
 </div>
 <h2>O firmě a osobním přístupu</h2>
 <p>FJ-TECH je firma specializující se na instalatérské a topenářské práce v Chrudimi a okolí. Za značkou stojí <strong>Jakub Foukal</strong>, který klade důraz na osobní přístup, spolehlivost a kvalitu provedení. Nabízím kompletní realizace rozvodů vody, topení a kanalizace za použití moderních technologií v novostavbách i v rekonstruovaných objektech, včetně montáže zařizovacích předmětů.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#kontakt">Nezávazná poptávka</a>
+<a class="btn btn-ghost" href="#fotogalerie">Ukázky prací</a>
+</div>
+<p class="hero-note">✓ Konzultace zdarma · Chrudim a okolí</p>
 <figure class="hero-visual"><img alt="Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě" fetchpriority="high" loading="eager" src="Foto/Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě/podlahovka9.jpeg"/></figure></section>
 <section id="sluzby">
 <h2>Nabízené služby</h2>
@@ -103,57 +101,38 @@
 </ul>
 </section>
 <section id="fotogalerie">
-<h2>Moje práce - Fotogalerie</h2>
-<div class="gallery-categories">
-<div class="main-category" data-category="main-gallery">
-<img decoding="async" loading="lazy" alt="Fotogalerie - instalatérské a topenářské práce" src="Foto/Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě/podlahovka9.jpeg"/>
-<h3>Fotogalerie</h3>
-<p>Prohlédněte si mé realizace</p>
-</div>
-</div>
-<div class="sub-categories" id="sub-categories" style="display: none;">
-<div class="category" data-category="cerpadlo">
-<img decoding="async" loading="lazy" alt="Osazení čerpadla do vrtaných studní v rodinných domech" src="Foto/Osazení čerpadla do vrtaných studní v rodinných domech/cerpadlo.jpeg"/>
-<h3>Osazení čerpadla do vrtaných studní v rodinných domech</h3>
-<p>2 fotografie</p>
-</div>
-<div class="category" data-category="podlahovka-deska">
+<h2>Ukázky mých prací</h2>
+<p class="section-lead">Vyberte zakázku a prohlédněte si všechny fotky z realizace.</p>
+<div class="gallery-grid">
+<div class="category tile-big" data-category="podlahovka-deska" data-title="Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě" role="button" tabindex="0" aria-label="Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě – otevřít fotky">
 <img decoding="async" loading="lazy" alt="Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě" src="Foto/Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě/podlahovka.jpeg"/>
-<h3>Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě</h3>
-<p>14 fotografií</p>
+<div class="tile-info"><h3>Podlahové vytápění se systémovou deskou</h3><p>14 fotografií</p></div>
 </div>
-<div class="category" data-category="podlahovka-sucha">
-<div class="category-media">
-<img decoding="async" loading="lazy" alt="Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu" src="Foto/Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu/podlahovka sucha.jpeg"/>
-<div class="video-indicator">
-<span class="video-icon">🎥</span>
-</div>
-</div>
-<h3>Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu</h3>
-<p>1 fotografie + 1 video</p>
-</div>
-<div class="category" data-category="pripojka">
-<img decoding="async" loading="lazy" alt="Kanalizační a vodovodní přípojka k rodinnému domu" src="Foto/Kanalizační a vodovodní přípojka k rodinnému domu/pripojka.jpeg"/>
-<h3>Kanalizační a vodovodní přípojka k rodinnému domu</h3>
-<p>4 fotografie</p>
-</div>
-<div class="category" data-category="rozvody-vody">
+<div class="category tile-wide" data-category="rozvody-vody" data-title="Hrubé rozvody vody a kanalizace v rodinném domě" role="button" tabindex="0" aria-label="Hrubé rozvody vody a kanalizace v rodinném domě – otevřít fotky">
 <img decoding="async" loading="lazy" alt="Hrubé rozvody vody a kanalizace v rodinném domě" src="Foto/Hrubé rozvody vody a kanalizace v rodinném domě/rozvody.jpeg"/>
-<h3>Hrubé rozvody vody a kanalizace v rodinném domě</h3>
-<p>16 fotografií</p>
+<div class="tile-info"><h3>Hrubé rozvody vody a kanalizace</h3><p>16 fotografií</p></div>
 </div>
-<div class="category" data-category="stoupacky">
+<div class="category" data-category="cerpadlo" data-title="Osazení čerpadla do vrtaných studní v rodinných domech" role="button" tabindex="0" aria-label="Osazení čerpadla do vrtaných studní v rodinných domech – otevřít fotky">
+<img decoding="async" loading="lazy" alt="Osazení čerpadla do vrtaných studní v rodinných domech" src="Foto/Osazení čerpadla do vrtaných studní v rodinných domech/cerpadlo.jpeg"/>
+<div class="tile-info"><h3>Čerpadla do vrtaných studní</h3><p>2 fotografie</p></div>
+</div>
+<div class="category" data-category="pripojka" data-title="Kanalizační a vodovodní přípojka k rodinnému domu" role="button" tabindex="0" aria-label="Kanalizační a vodovodní přípojka k rodinnému domu – otevřít fotky">
+<img decoding="async" loading="lazy" alt="Kanalizační a vodovodní přípojka k rodinnému domu" src="Foto/Kanalizační a vodovodní přípojka k rodinnému domu/pripojka.jpeg"/>
+<div class="tile-info"><h3>Vodovodní a kanalizační přípojky</h3><p>4 fotografie</p></div>
+</div>
+<div class="category tile-wide" data-category="podlahovka-sucha" data-title="Montáž podlahového vytápění v původních vestavbách – suchá instalace bez betonu" role="button" tabindex="0" aria-label="Montáž podlahového vytápění v původních vestavbách – suchá instalace bez betonu – otevřít fotky">
+<img decoding="async" loading="lazy" alt="Montáž podlahového vytápění v původních vestavbách – suchá instalace bez betonu" src="Foto/Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu/podlahovka sucha.jpeg"/>
+<div class="tile-info"><h3>Podlahové topení bez betonu (suchá instalace)</h3><p>1 fotografie + video</p></div>
+</div>
+<div class="category" data-category="stoupacky" data-title="Změna pozice stoupacího potrubí topení v panelákovém domě" role="button" tabindex="0" aria-label="Změna pozice stoupacího potrubí topení v panelákovém domě – otevřít fotky">
 <img decoding="async" loading="lazy" alt="Změna pozice stoupacího potrubí topení v panelákovém domě" src="Foto/Změna pozice stoupacího potrubí topení v panelákovém domě/stoupacky.jpeg"/>
-<h3>Změna pozice stoupacího potrubí topení v panelákovém domě</h3>
-<p>2 fotografie</p>
+<div class="tile-info"><h3>Přesun stoupacího potrubí v paneláku</h3><p>2 fotografie</p></div>
 </div>
-<div class="category" data-category="vybaveni">
+<div class="category" data-category="vybaveni" data-title="Vybavení malometrážních bytů" role="button" tabindex="0" aria-label="Vybavení malometrážních bytů – otevřít fotky">
 <img decoding="async" loading="lazy" alt="Vybavení malometrážních bytů" src="Foto/Vybavení malometrážních bytů/vybaveni.jpeg"/>
-<h3>Vybavení malometrážních bytů</h3>
-<p>4 fotografie</p>
+<div class="tile-info"><h3>Vybavení malometrážních bytů</h3><p>4 fotografie</p></div>
 </div>
 </div>
-
 </section>
 <!-- Lightbox pro detailní galerie -->
 <div class="lightbox" id="lightbox">
@@ -219,7 +198,7 @@
 </section>
 </main>
 <footer>
-<p>© 2024 FJ-TECH | Instalatérské a topenářské práce Chrudim a okolí | Jakub Foukal</p>
+<p>© <span id="year">2026</span> FJ-TECH | Instalatérské a topenářské práce Chrudim a okolí | Jakub Foukal</p>
 <p class="footer-links"><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a> · <button type="button" class="cookie-settings-link" id="cookie-settings">Nastavení cookies</button></p>
 </footer>
 <!-- Cookie lišta -->
@@ -231,13 +210,7 @@
 </div>
 </div>
 <!-- Floating tlačítko pro telefon -->
-<a class="floating-phone-btn" href="tel:+420728426819">
-<span class="floating-phone-icon">📞</span>
-<span class="floating-phone-text">
-<span class="floating-phone-cta">Konzultace zdarma</span>
-<span class="floating-phone-number">+420 728 426 819</span>
-</span>
-</a>
+<a class="floating-phone-btn" href="tel:+420728426819" aria-label="Zavolat +420 728 426 819"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
 <script src="script.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
