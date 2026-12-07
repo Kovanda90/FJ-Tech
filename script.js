@@ -45,6 +45,9 @@ document.addEventListener('DOMContentLoaded', function() {
     lightboxImageContainer: !!lightboxImageContainer
   });
 
+  // Podstránky (např. Ochrana osobních údajů) galerii nemají
+  if (!lightbox) return;
+
   let currentCategory = '';
   let currentPhotos = [];
   let currentPhotoIndex = 0;
@@ -442,6 +445,8 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('cookie-reject').addEventListener('click', function () { save('denied'); });
   var settings = document.getElementById('cookie-settings');
   if (settings) settings.addEventListener('click', show);
+  var inlineSettings = document.getElementById('cookie-settings-inline');
+  if (inlineSettings) inlineSettings.addEventListener('click', show);
 
   if (!getChoice()) show();
 })();
