@@ -242,3 +242,18 @@ footer p { margin:0; }
   .phone-link .phone-cta { display: none; }
   .phone-number { font-size: clamp(11px, 3vw, 12px); }
 }
+
+/* Cookie lišta */
+.cookie-banner { position:fixed; z-index:200; left:50%; bottom:18px; transform:translateX(-50%); width:min(760px, calc(100% - 24px)); display:flex; align-items:center; gap:20px; padding:18px 22px; background:var(--ink-deep); color:#e6eef1; border-radius:14px; box-shadow:0 20px 50px rgba(4,24,34,.35); font-size:14px; line-height:1.5; }
+.cookie-banner[hidden] { display:none; }
+.cookie-banner p { margin:0; flex:1; }
+.cookie-actions { display:flex; gap:10px; flex-shrink:0; }
+.cookie-btn { min-height:44px; padding:10px 18px; border-radius:10px; border:2px solid var(--accent); background:transparent; color:#fff; font-weight:750; cursor:pointer; transition:background .2s, color .2s; }
+.cookie-btn:hover { background:var(--accent); color:#162b38; }
+.has-cookie-banner .floating-phone-btn { display:none; }
+.cookie-settings-link { margin-top:6px; padding:0; background:none; border:0; color:#b9c9d0; font-size:12px; text-decoration:underline; cursor:pointer; }
+.cookie-settings-link:hover { color:#fff; }
+@media(max-width:640px) {
+  .cookie-banner { flex-direction:column; align-items:stretch; gap:14px; bottom:12px; padding:16px; font-size:13px; }
+  .cookie-actions .cookie-btn { flex:1; }
+}

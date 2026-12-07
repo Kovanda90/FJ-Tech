@@ -7,6 +7,24 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Consent Mode v2: bez souhlasu Google neukládá cookies
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('fj-cookie-consent') === 'granted') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    }
+  } catch (e) {}
   gtag('js', new Date());
 
   gtag('config', 'G-BFJNQXDYM1');
@@ -46,7 +64,7 @@
 <body>
 <header>
 <div class="header-content">
-<img alt="FJ-TECH logo" class="header-logo" src="assets/logo-bez-okraje.png"/>
+<img alt="FJ-TECH logo" class="header-logo" height="88" src="assets/logo-bez-okraje.png" width="190"/>
 
 <div class="header-phone">
 <a class="phone-link" href="tel:+420728426819">
@@ -88,25 +106,25 @@
 <h2>Moje práce - Fotogalerie</h2>
 <div class="gallery-categories">
 <div class="main-category" data-category="main-gallery">
-<img alt="Fotogalerie - instalatérské a topenářské práce" src="Foto/Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě/podlahovka9.jpeg"/>
+<img decoding="async" loading="lazy" alt="Fotogalerie - instalatérské a topenářské práce" src="Foto/Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě/podlahovka9.jpeg"/>
 <h3>Fotogalerie</h3>
 <p>Prohlédněte si mé realizace</p>
 </div>
 </div>
 <div class="sub-categories" id="sub-categories" style="display: none;">
 <div class="category" data-category="cerpadlo">
-<img alt="Osazení čerpadla do vrtaných studní v rodinných domech" src="Foto/Osazení čerpadla do vrtaných studní v rodinných domech/cerpadlo.jpeg"/>
+<img decoding="async" loading="lazy" alt="Osazení čerpadla do vrtaných studní v rodinných domech" src="Foto/Osazení čerpadla do vrtaných studní v rodinných domech/cerpadlo.jpeg"/>
 <h3>Osazení čerpadla do vrtaných studní v rodinných domech</h3>
 <p>2 fotografie</p>
 </div>
 <div class="category" data-category="podlahovka-deska">
-<img alt="Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě" src="Foto/Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě/podlahovka.jpeg"/>
+<img decoding="async" loading="lazy" alt="Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě" src="Foto/Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě/podlahovka.jpeg"/>
 <h3>Montáž podlahového vytápění s pokládkou systémové desky v rodinném domě</h3>
 <p>14 fotografií</p>
 </div>
 <div class="category" data-category="podlahovka-sucha">
 <div class="category-media">
-<img alt="Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu" src="Foto/Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu/podlahovka sucha.jpeg"/>
+<img decoding="async" loading="lazy" alt="Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu" src="Foto/Montáž podlahového vytápení v původních vestavbách - suchá instalace bez betonu/podlahovka sucha.jpeg"/>
 <div class="video-indicator">
 <span class="video-icon">🎥</span>
 </div>
@@ -115,22 +133,22 @@
 <p>1 fotografie + 1 video</p>
 </div>
 <div class="category" data-category="pripojka">
-<img alt="Kanalizační a vodovodní přípojka k rodinnému domu" src="Foto/Kanalizační a vodovodní přípojka k rodinnému domu/pripojka.jpeg"/>
+<img decoding="async" loading="lazy" alt="Kanalizační a vodovodní přípojka k rodinnému domu" src="Foto/Kanalizační a vodovodní přípojka k rodinnému domu/pripojka.jpeg"/>
 <h3>Kanalizační a vodovodní přípojka k rodinnému domu</h3>
 <p>4 fotografie</p>
 </div>
 <div class="category" data-category="rozvody-vody">
-<img alt="Hrubé rozvody vody a kanalizace v rodinném domě" src="Foto/Hrubé rozvody vody a kanalizace v rodinném domě/rozvody.jpeg"/>
+<img decoding="async" loading="lazy" alt="Hrubé rozvody vody a kanalizace v rodinném domě" src="Foto/Hrubé rozvody vody a kanalizace v rodinném domě/rozvody.jpeg"/>
 <h3>Hrubé rozvody vody a kanalizace v rodinném domě</h3>
 <p>16 fotografií</p>
 </div>
 <div class="category" data-category="stoupacky">
-<img alt="Změna pozice stoupacího potrubí topení v panelákovém domě" src="Foto/Změna pozice stoupacího potrubí topení v panelákovém domě/stoupacky.jpeg"/>
+<img decoding="async" loading="lazy" alt="Změna pozice stoupacího potrubí topení v panelákovém domě" src="Foto/Změna pozice stoupacího potrubí topení v panelákovém domě/stoupacky.jpeg"/>
 <h3>Změna pozice stoupacího potrubí topení v panelákovém domě</h3>
 <p>2 fotografie</p>
 </div>
 <div class="category" data-category="vybaveni">
-<img alt="Vybavení malometrážních bytů" src="Foto/Vybavení malometrážních bytů/vybaveni.jpeg"/>
+<img decoding="async" loading="lazy" alt="Vybavení malometrážních bytů" src="Foto/Vybavení malometrážních bytů/vybaveni.jpeg"/>
 <h3>Vybavení malometrážních bytů</h3>
 <p>4 fotografie</p>
 </div>
@@ -177,7 +195,7 @@
 <section id="kontakt">
 <h2>Kontakt</h2>
 <div class="contact-flex">
-<img alt="Profilová fotka Jakub Foukal" class="profile-photo" src="Foto/Jakub Foukal - instalatér.jpg"/>
+<img decoding="async" loading="lazy" alt="Profilová fotka Jakub Foukal" class="profile-photo" src="Foto/Jakub Foukal - instalatér.jpg"/>
 <div class="contact-details">
 <p><strong>FJ-TECH – Jakub Foukal</strong></p>
 <p><strong>Telefon:</strong> <a href="tel:+420728426819">+420 728 426 819</a></p>
@@ -202,7 +220,16 @@
 </main>
 <footer>
 <p>© 2024 FJ-TECH | Instalatérské a topenářské práce Chrudim a okolí | Jakub Foukal</p>
+<p><button type="button" class="cookie-settings-link" id="cookie-settings">Nastavení cookies</button></p>
 </footer>
+<!-- Cookie lišta -->
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Souhlas s cookies" hidden>
+<p>Web používá cookies pro měření návštěvnosti (Google Analytics) a vyhodnocení reklam (Google Ads). Pomůžete nám je používat? Souhlas můžete kdykoli změnit v patičce webu.</p>
+<div class="cookie-actions">
+<button type="button" class="cookie-btn" id="cookie-reject">Odmítnout</button>
+<button type="button" class="cookie-btn" id="cookie-accept">Přijmout</button>
+</div>
+</div>
 <!-- Floating tlačítko pro telefon -->
 <a class="floating-phone-btn" href="tel:+420728426819">
 <span class="floating-phone-icon">📞</span>
