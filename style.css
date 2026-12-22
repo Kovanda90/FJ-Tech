@@ -39,13 +39,26 @@ section h3 { color: var(--ink); }
 .hero-visual img { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
 .hero-visual::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent, rgba(7,22,29,.18)); pointer-events:none; }
 
-/* Služby – stejné položky, jiný vzhled. */
+/* Služby – dvě skupiny, každá s velkou fotkou a řádky služeb. */
 #sluzby { background:#fff; }
-#sluzby h2 { max-width: var(--content); margin: 0 auto 41px; }
-.services-list { display:grid; max-width: var(--content); margin:0 auto; padding:0; list-style:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; counter-reset:service; }
-.services-list li { counter-increment:service; min-height:192px; background:#f6f7f5; border:1px solid #e8ece9; border-radius:14px; margin:0; padding:32px 29px; font-size:17px; font-weight:750; line-height:1.52; letter-spacing:-.014em; transition: transform .2s, border-color .2s, box-shadow .2s; }
-.services-list li::before { content:counter(service, decimal-leading-zero); display:block; color:#dc7840; font-size:12px; font-weight:800; letter-spacing:.08em; margin-bottom:22px; }
-.services-list li:hover { transform:translateY(-3px); border-color:#efc2a5; box-shadow:0 14px 32px rgba(25,42,48,.07); }
+#sluzby h2 { max-width:var(--content); margin:0 auto 44px; }
+.service-group { max-width:var(--content); margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(32px,5.5vw,80px); align-items:center; }
+.service-group + .service-group { margin-top:72px; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+.service-group + .service-group .service-photo { order:2; }
+.service-photo { display:block; width:100%; height:100%; min-height:460px; max-height:540px; object-fit:cover; border-radius:17px; }
+.service-body h3 { margin:0 0 14px; font-size:clamp(26px,2.8vw,36px); font-weight:800; line-height:1.15; letter-spacing:-.035em; }
+.service-items { margin:0; padding:0; list-style:none; }
+.service-item { position:relative; display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:22px; align-items:center; padding:20px 0; border-top:1px solid var(--line); }
+.service-item img { display:block; width:96px; height:96px; object-fit:cover; border-radius:12px; }
+.service-item h4 { margin:0 0 4px; font-size:19px; font-weight:750; line-height:1.3; letter-spacing:-.015em; }
+.service-item p { margin:0; color:var(--muted); font-size:15.5px; line-height:1.5; }
+.service-more { padding:0; background:none; border:0; color:#b4541f; font-size:15px; font-weight:700; text-decoration:none; white-space:nowrap; cursor:pointer; }
+.service-more::before { content:''; position:absolute; inset:0; border-radius:12px; } /* klikací je celý řádek */
+.service-more::after { content:'→'; display:inline-block; margin-left:7px; transition:transform .2s; }
+.service-item:hover h4 { color:#b4541f; }
+.service-item:hover .service-more::after { transform:translateX(4px); }
+.service-more:focus-visible { outline:none; }
+.service-more:focus-visible::before { outline:3px solid var(--accent); outline-offset:3px; }
 
 /* Galerie – stejných sedm kategorií, všechny fotografie i video dál obsluhuje původní JS. */
 #fotogalerie { background:var(--stone); }
@@ -121,7 +134,10 @@ footer p { margin:0; }
 @media(max-width:960px) {
   #o-mne { padding-top:68px; padding-bottom:72px; column-gap:32px; min-height:530px; }
   #o-mne h1 { font-size:clamp(38px,5vw,56px); }
-  .services-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .service-group, .service-group + .service-group { grid-template-columns:1fr; gap:28px; }
+  .service-group + .service-group { margin-top:56px; }
+  .service-group + .service-group .service-photo { order:0; }
+  .service-photo { min-height:0; height:min(62vw,420px); }
   .reviews { grid-template-columns:1fr 1fr; }
   #kontakt { column-gap:40px; }
   section:not(#o-mne) { padding-top:78px; padding-bottom:78px; }
@@ -137,9 +153,12 @@ footer p { margin:0; }
   .hero-visual { grid-column:1; grid-row:4; min-height:0; height: min(75vw,410px); margin-top:31px; border-radius:12px; }
   section:not(#o-mne) { padding:64px 22px; }
   section h2 { font-size:clamp(31px,8vw,44px); margin-bottom:26px; }
-  .services-list { grid-template-columns:1fr; gap:11px; }
-  .services-list li { padding:22px 23px; min-height:124px; font-size:16px; }
-  .services-list li::before { margin-bottom:11px; }
+  .service-item { grid-template-columns:76px minmax(0,1fr); gap:4px 16px; padding:16px 0; }
+  .service-item img { width:76px; height:76px; grid-row:1/3; }
+  .service-item > div { align-self:end; }
+  .service-item h4 { font-size:17px; }
+  .service-item p { font-size:14.5px; }
+  .service-more { justify-self:start; align-self:start; font-size:14.5px; }
   .reviews { grid-template-columns:1fr; gap:12px; }
   .reviews blockquote { min-height:0; padding:63px 24px 24px; }
   #kontakt { grid-template-columns:1fr; grid-template-areas:'title' 'person' 'formtitle' 'form' 'legal'; gap:0; }
