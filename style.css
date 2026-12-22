@@ -312,12 +312,9 @@ footer .cookie-settings-link { margin-top:0; }
   .site-header nav ul { width:max-content; min-width:100%; justify-content:space-between; gap:16px; padding:0 14px; min-height:44px; align-items:center; }
   .site-header nav a { font-size:13.5px; }
   #o-mne { grid-template-rows:auto; }
-  /* Na mobilu je portrét malý, hned pod nadpisem. */
-  #o-mne h2 { grid-row:3; }
-  #o-mne p { grid-row:4; }
-  .hero-actions { grid-row:5; margin-top:26px; }
-  #o-mne p.hero-note { grid-row:6; }
-  .hero-portrait { grid-column:1; grid-row:2; margin:0 0 26px; }
+  .hero-actions { margin-top:26px; }
+  /* Na mobilu je portrét malý, až pod celým textem. */
+  .hero-portrait { grid-column:1; grid-row:6; margin:26px 0 0; }
   .hero-portrait img { width:84px; aspect-ratio:1; object-position:center 8%; border-radius:14px; }
   .hero-actions .btn { flex:1 1 auto; }
   .gallery-grid { grid-auto-rows:160px; gap:10px; }
