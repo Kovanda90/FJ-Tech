@@ -66,6 +66,7 @@ section h3 { color: var(--ink); }
 #kontakt { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); grid-template-areas:'title title' 'person formtitle' 'person form' 'person legal'; gap:0 90px; background:var(--ink); color:#fff; align-items:start; }
 #kontakt h2 { grid-area:title; width:100%; margin:0 0 47px; color:#fff; }
 #kontakt .contact-flex { grid-area:person; display:flex; align-items:start; flex-direction:column; gap:28px; max-width:450px; margin:0; }
+#kontakt .profile-photo { display:block; width:155px; height:174px; object-fit:cover; object-position:top center; border-radius:14px; cursor:zoom-in; box-shadow: 0 18px 30px rgba(0,0,0,.12); }
 #kontakt .contact-details p { font-size:16px; margin:0 0 12px; color:#d6e0e3; }
 #kontakt .contact-details p:first-child { font-size:25px; font-weight:800; color:#fff; margin-bottom:24px; letter-spacing:-.035em; }
 #kontakt .contact-details p:first-child strong { font-weight:800; }
@@ -111,6 +112,12 @@ footer p { margin:0; }
 .image-thumbnail,.video-thumbnail,.lightbox-thumbnails img { display:block; width:100%; height:100%; object-fit:cover; }
 .video-thumb-icon { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; background:rgba(0,0,0,.20); font-size:20px; }
 
+/* Profilová fotografie: původní klikací lightbox vytvořený v JS. */
+.profile-lightbox { position:fixed; z-index:2000; inset:0; padding:25px; display:flex; justify-content:center; align-items:center; background:rgba(5,17,24,.94); backdrop-filter:blur(5px); }
+.profile-lightbox-content { position:relative; max-width:95vw; max-height:90vh; }
+.profile-lightbox-image { display:block; max-width:90vw; max-height:85vh; object-fit:contain; border-radius:12px; }
+.close-profile-lightbox { position:absolute; right:-5px; top:-43px; color:white; font-size:35px; cursor:pointer; line-height:1; }
+
 /* Zobrazení původního plovoucího odkazu na telefon. */
 
 /* Tablet a mobil */
@@ -143,6 +150,7 @@ footer p { margin:0; }
   #kontakt { grid-template-columns:1fr; grid-template-areas:'title' 'person' 'formtitle' 'form' 'legal'; gap:0; }
   #kontakt h2 { margin-bottom:30px; }
   #kontakt .contact-flex { flex-direction:row; align-items:center; gap:18px; margin-bottom:38px; }
+  #kontakt .profile-photo { width:100px; height:120px; flex-shrink:0; }
   #kontakt .contact-details p { margin-bottom:6px; font-size:13px; }
   #kontakt .contact-details p:first-child { font-size:19px; margin-bottom:11px; }
   #kontakt h3 { font-size:22px; margin-bottom:18px; }
@@ -235,8 +243,6 @@ footer .cookie-settings-link { margin-top:0; }
 #o-mne { grid-template-rows:auto auto auto auto 1fr; }
 .hero-portrait { grid-column:2; grid-row:1/6; align-self:center; margin:0; position:relative; }
 .hero-portrait img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center top; border-radius:16px; }
-.hero-portrait figcaption { margin-top:16px; color:#9fb3bb; font-size:14px; line-height:1.5; }
-.hero-portrait figcaption strong { display:block; color:#fff; font-size:17px; font-weight:750; }
 .hero-actions { grid-column:1; grid-row:4; display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
 #o-mne p.hero-note { grid-column:1; grid-row:5; margin-top:16px; font-size:14px; color:#9fb3bb; }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 24px; border-radius:10px; font-weight:750; font-size:16px; text-decoration:none; transition:background .2s, border-color .2s, color .2s; }
@@ -300,14 +306,13 @@ footer .cookie-settings-link { margin-top:0; }
   .site-header nav ul { width:max-content; min-width:100%; justify-content:space-between; gap:16px; padding:0 14px; min-height:44px; align-items:center; }
   .site-header nav a { font-size:13.5px; }
   #o-mne { grid-template-rows:auto; }
-  /* Na mobilu je portrét malý, vedle jména hned pod nadpisem. */
+  /* Na mobilu je portrét malý, hned pod nadpisem. */
   #o-mne h2 { grid-row:3; }
   #o-mne p { grid-row:4; }
   .hero-actions { grid-row:5; margin-top:26px; }
   #o-mne p.hero-note { grid-row:6; }
-  .hero-portrait { grid-column:1; grid-row:2; display:flex; align-items:center; gap:16px; margin-bottom:26px; }
+  .hero-portrait { grid-column:1; grid-row:2; margin-bottom:26px; }
   .hero-portrait img { width:84px; aspect-ratio:1; object-position:center 8%; border-radius:14px; }
-  .hero-portrait figcaption { margin-top:0; }
   .hero-actions .btn { flex:1 1 auto; }
   .gallery-grid { grid-auto-rows:160px; gap:10px; }
   .category.tile-big { grid-column:span 2; grid-row:span 1; }

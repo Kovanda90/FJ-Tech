@@ -307,6 +307,49 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  // Lightbox pro profilovou fotku
+  const profilePhoto = document.querySelector('.profile-photo');
+  if (profilePhoto) {
+    profilePhoto.addEventListener('click', function() {
+      
+      // Vytvoříme dočasný lightbox pro profilovou fotku
+      const profileLightbox = document.createElement('div');
+      profileLightbox.className = 'profile-lightbox';
+      profileLightbox.innerHTML = `
+        <div class="profile-lightbox-content">
+          <span class="close-profile-lightbox">&times;</span>
+          <img src="${profilePhoto.src}" alt="Profilová fotka Jakub Foukal - zvětšená" class="profile-lightbox-image">
+        </div>
+      `;
+      
+      document.body.appendChild(profileLightbox);
+
+      let handleEscape;
+      const closeProfile = function() {
+        document.removeEventListener('keydown', handleEscape);
+        if (profileLightbox.parentNode) {
+          profileLightbox.parentNode.removeChild(profileLightbox);
+        }
+      };
+
+      const closeBtn = profileLightbox.querySelector('.close-profile-lightbox');
+      closeBtn.addEventListener('click', closeProfile);
+
+      profileLightbox.addEventListener('click', function(e) {
+        if (e.target === profileLightbox) {
+          closeProfile();
+        }
+      });
+
+      handleEscape = function(e) {
+        if (e.key === 'Escape') {
+          closeProfile();
+        }
+      };
+      document.addEventListener('keydown', handleEscape);
+    });
+  }
+
   // Jemné zobrazení sekcí při scrollu
   const revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length && 'IntersectionObserver' in window) {
