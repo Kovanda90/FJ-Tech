@@ -26,18 +26,15 @@ section:not(#o-mne) { padding: 64px var(--space); }
 section h2 { margin: 0 0 30px; color: var(--ink); font-size: clamp(32px, 4vw, 51px); font-weight: 800; letter-spacing: -.048em; line-height: 1.12; }
 section h3 { color: var(--ink); }
 
-/* Hero používá PŮVODNÍ texty a jednu fotografii, která už v projektu existuje. */
-#o-mne { background: var(--ink); color: white; padding: 90px var(--space) 95px; min-height: 580px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr); grid-template-rows: auto auto 1fr; column-gap: clamp(40px, 6vw, 104px); align-items: start; position: relative; overflow: hidden; }
+/* Hero: text a menší portrét pana Foukala. */
+#o-mne { background: var(--ink); color: white; padding: 90px var(--space) 95px; min-height: 580px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(210px, 25vw, 310px); grid-template-rows: auto auto 1fr; column-gap: clamp(40px, 6vw, 104px); align-items: start; position: relative; overflow: hidden; }
 #o-mne::before { content: ''; position: absolute; pointer-events:none; width: 650px; height: 650px; border: 1px solid rgba(255,255,255,.055); border-radius: 50%; top:-370px; left:-130px; }
 #o-mne .header-text { grid-column: 1; grid-row: 1; position: relative; }
 #o-mne .header-text::before { content: ''; display: block; width: 36px; height: 3px; background: var(--accent); margin: 12px 0 27px; }
 #o-mne h1 { color: #fff; margin: 0 0 22px; font-size: clamp(42px, 5.45vw, 75px); line-height: 1.07; letter-spacing: -.057em; font-weight: 820; text-wrap: balance; }
 #o-mne h2 { grid-column: 1; grid-row: 2; color: #f6a475; font-size: clamp(19px, 2vw, 25px); font-weight: 650; letter-spacing: -.012em; margin: 0 0 16px; }
-#o-mne p { grid-column:1; grid-row:3; margin: 0; font-size: clamp(15px, 1.28vw, 17px); line-height: 1.86; color: #c9d6db; max-width: 525px; }
+#o-mne p { grid-column:1; grid-row:3; margin: 0; font-size: clamp(15px, 1.28vw, 17px); line-height: 1.86; color: #c9d6db; max-width: 620px; }
 #o-mne p strong { color: #fff; font-weight: 800; }
-.hero-visual { grid-column:2; grid-row:1/4; height:100%; min-height:420px; max-height:610px; width:100%; margin:0; position:relative; overflow:hidden; border-radius: 17px; background:#314b53; box-shadow: 0 25px 65px rgba(0,0,0,.19); }
-.hero-visual img { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
-.hero-visual::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent, rgba(7,22,29,.18)); pointer-events:none; }
 
 /* Služby – přehledová mřížka s ikonami; odkaz otevře fotky dané služby. */
 #sluzby { background:#fff; }
@@ -69,7 +66,6 @@ section h3 { color: var(--ink); }
 #kontakt { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); grid-template-areas:'title title' 'person formtitle' 'person form' 'person legal'; gap:0 90px; background:var(--ink); color:#fff; align-items:start; }
 #kontakt h2 { grid-area:title; width:100%; margin:0 0 47px; color:#fff; }
 #kontakt .contact-flex { grid-area:person; display:flex; align-items:start; flex-direction:column; gap:28px; max-width:450px; margin:0; }
-#kontakt .profile-photo { display:block; width:155px; height:174px; object-fit:cover; object-position:top center; border-radius:14px; cursor:zoom-in; box-shadow: 0 18px 30px rgba(0,0,0,.12); }
 #kontakt .contact-details p { font-size:16px; margin:0 0 12px; color:#d6e0e3; }
 #kontakt .contact-details p:first-child { font-size:25px; font-weight:800; color:#fff; margin-bottom:24px; letter-spacing:-.035em; }
 #kontakt .contact-details p:first-child strong { font-weight:800; }
@@ -115,12 +111,6 @@ footer p { margin:0; }
 .image-thumbnail,.video-thumbnail,.lightbox-thumbnails img { display:block; width:100%; height:100%; object-fit:cover; }
 .video-thumb-icon { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; background:rgba(0,0,0,.20); font-size:20px; }
 
-/* Profilová fotografie: původní klikací lightbox vytvořený v JS. */
-.profile-lightbox { position:fixed; z-index:2000; inset:0; padding:25px; display:flex; justify-content:center; align-items:center; background:rgba(5,17,24,.94); backdrop-filter:blur(5px); }
-.profile-lightbox-content { position:relative; max-width:95vw; max-height:90vh; }
-.profile-lightbox-image { display:block; max-width:90vw; max-height:85vh; object-fit:contain; border-radius:12px; }
-.close-profile-lightbox { position:absolute; right:-5px; top:-43px; color:white; font-size:35px; cursor:pointer; line-height:1; }
-
 /* Zobrazení původního plovoucího odkazu na telefon. */
 
 /* Tablet a mobil */
@@ -142,7 +132,6 @@ footer p { margin:0; }
   #o-mne h1 { font-size:clamp(38px,9.4vw,57px); margin:0 0 21px; }
   #o-mne h2 { grid-column:1;grid-row:2; font-size:19px; margin:0 0 15px; }
   #o-mne p { grid-column:1;grid-row:3; font-size:15px; line-height:1.75; }
-  .hero-visual { grid-column:1; grid-row:4; min-height:0; height: min(75vw,410px); margin-top:31px; border-radius:12px; }
   section:not(#o-mne) { padding:44px 22px; }
   section h2 { font-size:clamp(31px,8vw,44px); margin-bottom:26px; }
   .services-list { grid-template-columns:1fr; }
@@ -154,7 +143,6 @@ footer p { margin:0; }
   #kontakt { grid-template-columns:1fr; grid-template-areas:'title' 'person' 'formtitle' 'form' 'legal'; gap:0; }
   #kontakt h2 { margin-bottom:30px; }
   #kontakt .contact-flex { flex-direction:row; align-items:center; gap:18px; margin-bottom:38px; }
-  #kontakt .profile-photo { width:100px; height:120px; flex-shrink:0; }
   #kontakt .contact-details p { margin-bottom:6px; font-size:13px; }
   #kontakt .contact-details p:first-child { font-size:19px; margin-bottom:11px; }
   #kontakt h3 { font-size:22px; margin-bottom:18px; }
@@ -245,7 +233,10 @@ footer .cookie-settings-link { margin-top:0; }
 
 /* Hero – jasná výzva k akci místo tlačítek „konzultace zdarma“ */
 #o-mne { grid-template-rows:auto auto auto auto 1fr; }
-.hero-visual { grid-row:1/6; }
+.hero-portrait { grid-column:2; grid-row:1/6; align-self:center; margin:0; position:relative; }
+.hero-portrait img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center top; border-radius:16px; }
+.hero-portrait figcaption { margin-top:16px; color:#9fb3bb; font-size:14px; line-height:1.5; }
+.hero-portrait figcaption strong { display:block; color:#fff; font-size:17px; font-weight:750; }
 .hero-actions { grid-column:1; grid-row:4; display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
 #o-mne p.hero-note { grid-column:1; grid-row:5; margin-top:16px; font-size:14px; color:#9fb3bb; }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 24px; border-radius:10px; font-weight:750; font-size:16px; text-decoration:none; transition:background .2s, border-color .2s, color .2s; }
@@ -309,9 +300,15 @@ footer .cookie-settings-link { margin-top:0; }
   .site-header nav ul { width:max-content; min-width:100%; justify-content:space-between; gap:16px; padding:0 14px; min-height:44px; align-items:center; }
   .site-header nav a { font-size:13.5px; }
   #o-mne { grid-template-rows:auto; }
-  .hero-actions { margin-top:26px; }
+  /* Na mobilu je portrét malý, vedle jména hned pod nadpisem. */
+  #o-mne h2 { grid-row:3; }
+  #o-mne p { grid-row:4; }
+  .hero-actions { grid-row:5; margin-top:26px; }
+  #o-mne p.hero-note { grid-row:6; }
+  .hero-portrait { grid-column:1; grid-row:2; display:flex; align-items:center; gap:16px; margin-bottom:26px; }
+  .hero-portrait img { width:84px; aspect-ratio:1; object-position:center 8%; border-radius:14px; }
+  .hero-portrait figcaption { margin-top:0; }
   .hero-actions .btn { flex:1 1 auto; }
-  .hero-visual { grid-row:6; }
   .gallery-grid { grid-auto-rows:160px; gap:10px; }
   .category.tile-big { grid-column:span 2; grid-row:span 1; }
   .tile-info { padding:12px 13px; }
