@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Galerie – dlaždice zakázek
-  const categories = document.querySelectorAll('.category');
+  // Galerie – dlaždice zakázek a karty služeb s fotkami
+  const categories = document.querySelectorAll('.category, .service-more[data-category]');
 
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightbox-image');

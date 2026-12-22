@@ -22,7 +22,7 @@ button, input, textarea { font: inherit; }
 
 main { margin: 0; max-width: none; padding: 0; }
 section { margin: 0; }
-section:not(#o-mne) { padding: 102px var(--space); }
+section:not(#o-mne) { padding: 64px var(--space); }
 section h2 { margin: 0 0 30px; color: var(--ink); font-size: clamp(32px, 4vw, 51px); font-weight: 800; letter-spacing: -.048em; line-height: 1.12; }
 section h3 { color: var(--ink); }
 
@@ -39,13 +39,20 @@ section h3 { color: var(--ink); }
 .hero-visual img { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
 .hero-visual::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent, rgba(7,22,29,.18)); pointer-events:none; }
 
-/* Služby – stejné položky, jiný vzhled. */
+/* Služby – přehledová mřížka s ikonami; odkaz otevře fotky dané služby. */
 #sluzby { background:#fff; }
-#sluzby h2 { max-width: var(--content); margin: 0 auto 41px; }
-.services-list { display:grid; max-width: var(--content); margin:0 auto; padding:0; list-style:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; counter-reset:service; }
-.services-list li { counter-increment:service; min-height:192px; background:#f6f7f5; border:1px solid #e8ece9; border-radius:14px; margin:0; padding:32px 29px; font-size:17px; font-weight:750; line-height:1.52; letter-spacing:-.014em; transition: transform .2s, border-color .2s, box-shadow .2s; }
-.services-list li::before { content:counter(service, decimal-leading-zero); display:block; color:#dc7840; font-size:12px; font-weight:800; letter-spacing:.08em; margin-bottom:22px; }
-.services-list li:hover { transform:translateY(-3px); border-color:#efc2a5; box-shadow:0 14px 32px rgba(25,42,48,.07); }
+#sluzby h2 { max-width:var(--content); margin:0 auto 41px; }
+.services-list { display:grid; max-width:var(--content); margin:0 auto; padding:0; list-style:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; overflow:hidden; background:var(--line); border:1px solid var(--line); border-radius:17px; }
+.service-card { position:relative; display:flex; flex-direction:column; padding:34px 32px 30px; background:#fff; transition:background .2s; }
+.service-card:hover { background:#fdf7f2; }
+.service-icon { width:46px; height:46px; margin-bottom:26px; fill:none; stroke:var(--accent); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.service-card h3 { margin:0 0 22px; font-size:20px; font-weight:750; line-height:1.38; letter-spacing:-.018em; text-wrap:pretty; }
+.service-more { align-self:flex-start; margin-top:auto; padding:0; background:none; border:0; color:#b4541f; font-size:15px; font-weight:700; line-height:1.5; text-align:left; text-decoration:none; cursor:pointer; }
+.service-more::before { content:''; position:absolute; inset:0; border-radius:14px; } /* klikací je celá karta */
+.service-more::after { content:'→'; display:inline-block; margin-left:7px; transition:transform .2s; }
+.service-card:hover .service-more::after { transform:translateX(4px); }
+.service-more:focus-visible { outline:none; }
+.service-more:focus-visible::before { outline:3px solid var(--accent); outline-offset:-5px; }
 
 /* Galerie – stejných sedm kategorií, všechny fotografie i video dál obsluhuje původní JS. */
 #fotogalerie { background:var(--stone); }
@@ -122,9 +129,10 @@ footer p { margin:0; }
   #o-mne { padding-top:68px; padding-bottom:72px; column-gap:32px; min-height:530px; }
   #o-mne h1 { font-size:clamp(38px,5vw,56px); }
   .services-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .service-card { padding:28px 26px 26px; }
   .reviews { grid-template-columns:1fr 1fr; }
   #kontakt { column-gap:40px; }
-  section:not(#o-mne) { padding-top:78px; padding-bottom:78px; }
+  section:not(#o-mne) { padding-top:52px; padding-bottom:52px; }
 }
 @media(max-width:700px) {
   html { scroll-padding-top:65px; }
@@ -135,11 +143,12 @@ footer p { margin:0; }
   #o-mne h2 { grid-column:1;grid-row:2; font-size:19px; margin:0 0 15px; }
   #o-mne p { grid-column:1;grid-row:3; font-size:15px; line-height:1.75; }
   .hero-visual { grid-column:1; grid-row:4; min-height:0; height: min(75vw,410px); margin-top:31px; border-radius:12px; }
-  section:not(#o-mne) { padding:64px 22px; }
+  section:not(#o-mne) { padding:44px 22px; }
   section h2 { font-size:clamp(31px,8vw,44px); margin-bottom:26px; }
-  .services-list { grid-template-columns:1fr; gap:11px; }
-  .services-list li { padding:22px 23px; min-height:124px; font-size:16px; }
-  .services-list li::before { margin-bottom:11px; }
+  .services-list { grid-template-columns:1fr; }
+  .service-card { display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:18px; padding:20px 18px; }
+  .service-icon { width:36px; height:36px; margin:2px 0 0; grid-row:1/3; }
+  .service-card h3 { margin:0 0 8px; font-size:17px; }
   .reviews { grid-template-columns:1fr; gap:12px; }
   .reviews blockquote { min-height:0; padding:63px 24px 24px; }
   #kontakt { grid-template-columns:1fr; grid-template-areas:'title' 'person' 'formtitle' 'form' 'legal'; gap:0; }
@@ -202,14 +211,14 @@ footer .cookie-settings-link { margin-top:0; }
 .legal-page p, .legal-page li { color:#34495a; }
 .legal-page ul { padding-left:22px; }
 .legal-page li { margin-bottom:6px; }
-.legal-page a { color:#c4612b; text-underline-offset:3px; }
+.legal-page a { color:#b4541f; text-underline-offset:3px; }
 .legal-back { margin:0; font-size:14px; }
 .legal-updated { margin:0 0 26px; color:var(--muted); font-size:14px; }
 .legal-table-wrap { overflow-x:auto; margin:16px 0; }
 .legal-table { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
 .legal-table th, .legal-table td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
 .legal-table th { background:var(--stone); font-weight:750; }
-.legal-inline-btn { padding:0; background:none; border:0; color:#c4612b; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.legal-inline-btn { padding:0; background:none; border:0; color:#b4541f; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 @media(max-width:640px) {
   .legal-page { padding:36px 20px 70px; }
   .legal-table { min-width:0; }
